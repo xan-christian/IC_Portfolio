@@ -263,9 +263,12 @@ function updateCounts() {
   const autoCount = publications.filter(function(p) { return p.category === "auto"; }).length;
   const aiCount = publications.filter(function(p) { return p.category === "ai"; }).length;
 
-  document.getElementById("tabAll").textContent = "All [" + pad2(total) + "]";
-  document.getElementById("tabAuto").textContent = "Luxury Auto [" + pad2(autoCount) + "]";
-  document.getElementById("tabAi").textContent = "AI & Intelligence [" + pad2(aiCount) + "]";
+    const tabAll = document.getElementById("tabAll");
+    const tabAuto = document.getElementById("tabAuto");
+    const tabAi = document.getElementById("tabAi");
+    if (tabAll) tabAll.textContent = "All [" + pad2(total) + "]";
+    if (tabAuto) tabAuto.textContent = "Luxury Auto [" + pad2(autoCount) + "]";
+    if (tabAi) tabAi.textContent = "AI & Intelligence [" + pad2(aiCount) + "]";
 
   const heroBtn = document.getElementById("heroCountBtn");
   if (heroBtn) heroBtn.innerHTML = "Browse " + pad2(total) + " Publications &rarr;";
