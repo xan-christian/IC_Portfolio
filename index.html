@@ -108,14 +108,14 @@
       <p class="lead">Technology strategist and sector analyst examining ultra-luxury automotive unit economics (Ferrari, Porsche, Rolls-Royce, Lamborghini, Bentley) alongside adjacent luxury houses (Hermès, LVMH, Rolex, Patek Philippe)—bridging C-suite commercial rigor with AI output auditing and systems discipline.</p>
 
       <div class="cta-row">
-        <a href="#work" class="btn-solid">Browse 08 Publications &rarr;</a>
+          <a href="#work" class="btn-solid" id="heroCountBtn">Browse Publications &rarr;</a>
         <a href="https://www.linkedin.com/in/ishimwe-christian7/" target="_blank" rel="noopener" class="btn-line">LinkedIn</a>
         <a href="https://google.com" target="_blank" rel="noopener" class="btn-line">Email</a>
 
       </div>
       <div class="kpi-bar">
-        <div class="kpi"><strong>06 BRIEFS</strong><span>5 luxury auto strategy briefs + 1 AI strategy audit sample</span></div>
-        <div class="kpi"><strong>66 PAGES</strong><span>AI &amp; Market Intelligence Reports</span></div>
+        <div class="kpi"><strong id="kpiAutoCount">06 BRIEFS</strong><span>Luxury Auto &amp; Evaluation Briefs</span></div>
+        <div class="kpi"><strong id="kpiAiCount">02 REPORTS</strong><span>AI &amp; Market Intelligence Manuals</span></div>
         <div class="kpi"><strong>08+ OEMS</strong><span>Ferrari, Porsche, Rolls-Royce, Bentley</span></div>
         <div class="kpi"><strong>DUAL LENS</strong><span>Commercial Logic + AI Auditing</span></div>
       </div>
@@ -128,9 +128,9 @@
       </div>
       <div class="toolbar">
         <div class="tabs">
-          <button class="tab active" data-filter="all">All [08]</button>
-          <button class="tab" data-filter="auto">Luxury Auto [06]</button>
-          <button class="tab" data-filter="ai">AI &amp; Intelligence [02]</button>
+          <button class="tab active" data-filter="all" id="tabAll">All</button>
+          <button class="tab" data-filter="auto" id="tabAuto">Luxury Auto</button>
+          <button class="tab" data-filter="ai" id="tabAi">AI &amp; Intelligence</button>
         </div>
         <input type="search" id="searchInput" class="search" placeholder="FILTER BY OEM, METRIC, OR TOPIC..." />
       </div>
@@ -254,9 +254,32 @@
     const frame = document.getElementById("pdfFrame");
     let filter = "all";
     let query = "";
+function pad2(num) {
+  return String(num).padStart(2, "0");
+}
+
+function updateCounts() {
+  const total = publications.length;
+  const autoCount = publications.filter(function(p) { return p.category === "auto"; }).length;
+  const aiCount = publications.filter(function(p) { return p.category === "ai"; }).length;
+
+  document.getElementById("tabAll").textContent = "All [" + pad2(total) + "]";
+  document.getElementById("tabAuto").textContent = "Luxury Auto [" + pad2(autoCount) + "]";
+  document.getElementById("tabAi").textContent = "AI & Intelligence [" + pad2(aiCount) + "]";
+
+  const heroBtn = document.getElementById("heroCountBtn");
+  if (heroBtn) heroBtn.innerHTML = "Browse " + pad2(total) + " Publications &rarr;";
+
+  const kpiAuto = document.getElementById("kpiAutoCount");
+  if (kpiAuto) kpiAuto.textContent = pad2(autoCount) + " BRIEFS";
+
+  const kpiAi = document.getElementById("kpiAiCount");
+  if (kpiAi) kpiAi.textContent = pad2(aiCount) + " REPORTS";
+}
+
 
     function render() {
-      const list = publications.filter(function(p) {
+      const list = publications.filter(function(function renderp) {
         const matchCat = filter === "all" || p.category === filter;
         const matchText = !query || (p.title + " " + p.summary + " " + p.insight).toLowerCase().includes(query.toLowerCase());
         return matchCat && matchText;
@@ -270,7 +293,7 @@
       grid.innerHTML = list.map(function(p, idx) {
         return '<article class="card">' +
           '<div>' +
-            '<div class="c-meta"><span class="c-tag">[' + p.id + '] ' + p.tag + '</span><span>PDF</span></div>' +
+            '<div class="c-meta"><span class="c-tag">[' + pad2(publications.indexOf(p) + 1) + '] ' + p.tag + '</span><span>PDF</span></div>' +
             '<h3>' + p.title + '</h3>' +
             '<p>' + p.summary + '</p>' +
             '<div class="metric-box">' + p.insight + '</div>' +
@@ -323,7 +346,8 @@
       document.getElementById("themeBtn").textContent = isLight ? "Light Mode" : "Dark Mode";
     });
 
-    render();
-  </script>
+  updateCounts();
+  render();
+</script>
 </body>
 </html>
