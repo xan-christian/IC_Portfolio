@@ -281,8 +281,8 @@ function updateCounts() {
 }
 
 
-    function render() {
-      const list = publications.filter(function(function renderp) {
+        function render() {
+      const list = publications.filter(function(p) {
         const matchCat = filter === "all" || p.category === filter;
         const matchText = !query || (p.title + " " + p.summary + " " + p.insight).toLowerCase().includes(query.toLowerCase());
         return matchCat && matchText;
